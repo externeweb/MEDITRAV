@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Expertise Médecine du Travail Algérie | Conformité & Prévention</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+
+    <style>
+        :root {
+            --primary: #1e293b;    /* Bleu ardoise très moderne */
+            --secondary: #0ea5e9;  /* Bleu ciel éclatant moderne */
+            --accent: #10b981;     /* Vert émeraude moderne */
+            --nav-icon: #00b4d8;   /* Couleur moderne pour les icônes de la navbar */
+            --light: #f8fafc;
+            --text: #334155;
+            --white: #ffffff;
+            --shadow: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.05);
+            --shadow-lg: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+        }
+
+        * { box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; margin: 0; color: var(--text); line-height: 1.6; background: var(--white); scroll-behavior: smooth; overflow-x: hidden; }
+
+        /* --- Animations (Scroll Reveal) --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Navigation Glassmorphism Isolée --- */
+        nav {
+            background: #ffffff;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.02);
+        }
+        .logo { font-size: 1.4rem; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 10px; }
+        .logo i { color: var(--secondary); }
+        
+        .nav-links { display: flex; list-style: none; gap: 24px; align-items: center; margin: 0; padding: 0; }
+        .nav-links a { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--primary); font-weight: 500; font-size: 0.9rem; transition: all 0.3s ease; padding: 6px 12px; border-radius: 8px; }
+        
+        .nav-links a i { font-size: 1.1rem; color: var(--nav-icon); transition: all 0.3s ease; }
+        .nav-links a:hover { color: var(--secondary); background: rgba(14, 165, 233, 0.06); }
+        .nav-links a:hover i { transform: scale(1.15) rotate(5deg); color: var(--secondary); }
+
+        .dropdown { position: relative; }
+        .dropdown-content {
+            display: none; position: absolute; background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            min-width: 220px; box-shadow: var(--shadow-lg); top: 100%; border-radius: 12px; padding: 8px 0;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transform: translateY(10px); transition: all 0.3s ease;
+        }
+        .dropdown:hover .dropdown-content { display: block; transform: translateY(0); }
+        .dropdown-content a { padding: 10px 20px; border-bottom: 1px solid rgba(0,0,0,0.03); border-radius: 0; }
+        .dropdown-content a:last-child { border-bottom: none; }
+        .dropdown-content a:hover { background: rgba(14, 165, 233, 0.08); color: var(--secondary); }
+
+        /* --- Hero Section Corrigée (Aucun Flou Parasite) --- */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(30, 41, 59, 0.7) 100%), url("img/hero.png");
+            background-color: #1e293b;
+            background-size: cover; background-position: center;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center; color: white; padding: 0 20px; margin-top: 0;
+            position: relative;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+        }
+        .hero-content { max-width: 900px; z-index: 2; position: relative; }
+        
+        .hero-badge {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #e2e8f0;
+            text-transform: uppercase;
+        }
+        .hero-badge i { color: var(--secondary); }
+        
+        .hero-content h1 { font-size: 3.5rem; font-weight: 700; line-height: 1.2; margin-bottom: 20px; letter-spacing: -0.5px; }
+        .hero-content h1 .highlight { color: #06b6d4; background: linear-gradient(to right, #0ea5e9, #22c55e); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-content p { font-size: 1.25rem; font-weight: 300; max-width: 750px; margin: 0 auto 35px; color: #cbd5e1; line-height: 1.7; }
+        
+        .hero-actions { display: flex; justify-content: center; gap: 15px; }
+        .btn { padding: 14px 32px; border-radius: 50px; text-decoration: none; font-weight: 600; display: inline-block; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); font-size: 0.95rem; }
+        .btn-main { background: var(--secondary); color: white; box-shadow: 0 4px 14px rgba(14, 165, 233, 0.4); }
+        .btn-main:hover { background: #0284c7; transform: translateY(-3px); box-shadow: 0 6px 20px rgba(14, 165, 233, 0.6); }
+        .btn-secondary { background: rgba(255, 255, 255, 0.1); color: white; border: 1px solid rgba(255, 255, 255, 0.2); }
+        .btn-secondary:hover { background: rgba(255, 255, 255, 0.2); transform: translateY(-3px); }
+
+        /* Vague décorative */
+        .hero-wave {
+            position: absolute; bottom: 0; left: 0; width: 100%; overflow: hidden; line-height: 0; transform: rotate(180deg); z-index: 1;
+        }
+        .hero-wave svg { position: relative; display: block; width: calc(100% + 1.3px); height: 50px; }
+        .hero-wave .shape-fill { fill: #ffffff; }
+
+        /* --- Sections Standard --- */
+        section { padding: 90px 8%; position: relative; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: 2.2rem; color: var(--primary); font-weight: 700; margin-bottom: 10px; }
+        .section-header p { color: #64748b; font-size: 1.05rem; margin-top: 10px; }
+        .section-header .bar { width: 50px; height: 4px; background: var(--accent); margin: 15px auto 0; border-radius: 2px; }
+
+        /* --- Partenaires (Slider) --- */
+        .slider { width: 100%; overflow: hidden; position: relative; margin-top: 30px; padding: 20px 0; }
+        .slide-track { display: flex; align-items: center; width: calc(200px * 14); animation: scroll 30s linear infinite; }
+        .slide { width: 200px; padding: 0 30px; display: flex; align-items: center; justify-content: center; }
+        .slide img { max-width: 100%; max-height: 80px; object-fit: contain; filter: grayscale(100%); opacity: 0.5; transition: all 0.3s ease; cursor: pointer; }
+        .slide:hover img { filter: grayscale(0%); opacity: 1; transform: scale(1.1); }
+        @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(calc(-200px * 7)); } }
+
+        /* --- Présentation --- */
+        .about-container { display: flex; gap: 60px; align-items: center; }
+        .about-text { flex: 1; }
+        .about-img { flex: 1; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-lg); position: relative; }
+        .about-img img { width: 100%; display: block; transition: transform 0.5s ease; }
+        .about-img:hover img { transform: scale(1.03); }
+
+        /* --- Excellence Opérationnelle --- */
+        .value-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; text-align: center; }
+        .value-card { background: var(--light); padding: 35px 30px; border-radius: 16px; transition: all 0.3s ease; border: 1px solid rgba(0,0,0,0.02); }
+        .value-card:hover { background: white; transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+        .value-card i { font-size: 2.5rem; color: var(--secondary); margin-bottom: 20px; }
+        .value-card h3 { font-size: 1.25rem; margin-bottom: 12px; color: var(--primary); font-weight: 600; }
+        .value-card p { font-size: 0.92rem; color: #64748b; }
+
+        /* --- Grid Services --- */
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .card { background: var(--light); padding: 35px 30px; border-radius: 16px; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); border: 1px solid rgba(0,0,0,0.01); }
+        .card:hover { transform: translateY(-8px); background: white; box-shadow: var(--shadow-lg); }
+        .card i { font-size: 2.5rem; color: var(--secondary); margin-bottom: 25px; }
+        .card h3 { color: var(--primary); margin-bottom: 20px; border-bottom: 2px solid #f1f5f9; padding-bottom: 12px; font-weight: 600; }
+        .card ul { list-style: none; padding: 0; }
+        .card li { margin-bottom: 12px; font-size: 0.92rem; padding-left: 24px; position: relative; color: #475569; }
+        .card li::before { content: "→"; position: absolute; left: 0; color: var(--accent); font-weight: bold; }
+
+        /* --- Témoignages --- */
+        .testimonials { background: var(--light); }
+        .testimonial-card { 
+            background: white; padding: 35px; border-radius: 16px; 
+            box-shadow: var(--shadow); position: relative; 
+            border-top: 4px solid transparent;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .testimonial-card:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-lg);
+            border-top: 4px solid var(--secondary);
+        }
+        .testimonial-card::before { content: "\201C"; font-size: 5rem; color: #f1f5f9; position: absolute; top: -10px; left: 20px; font-family: serif; transition: 0.3s; }
+        .testimonial-card:hover::before { color: var(--secondary); opacity: 0.15; }
+        .testimonial-text { font-style: italic; color: #475569; margin-bottom: 25px; position: relative; z-index: 1; font-size: 0.95rem; }
+        .author { display: flex; align-items: center; gap: 15px; }
+        .author img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid #e2e8f0; }
+        .author-info h4 { margin: 0; font-size: 1rem; color: var(--primary); font-weight: 600; }
+        .author-info span { font-size: 0.8rem; color: var(--secondary); font-weight: 500; }
+
+        /* --- Réglementation --- */
+        .law-alert { 
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); 
+            color: white; padding: 45px; border-radius: 20px; 
+            display: flex; align-items: center; gap: 40px; 
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .law-alert::after {
+            content: ''; position: absolute; top: 0; right: 0; width: 300px; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.03)); transform: skewX(-45deg);
+        }
+        .law-alert:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.35);
+        }
+        .law-alert i { 
+            font-size: 4.5rem; 
+            color: var(--accent); 
+            opacity: 0.9; 
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .law-alert h3 { margin-top: 0; font-size: 1.8rem; color: #fff; font-weight: 600; margin-bottom: 12px; }
+        .law-alert p { font-size: 1.05rem; color: #cbd5e1; margin-bottom: 0; line-height: 1.7; }
+
+        /* --- FAQ --- */
+        .faq-item { border-bottom: 1px solid #e2e8f0; padding: 22px 0; cursor: pointer; }
+        .faq-question { display: flex; justify-content: space-between; align-items: center; font-weight: 600; color: var(--primary); font-size: 1.05rem; }
+        .faq-answer { max-height: 0; overflow: hidden; transition: all 0.3s ease; font-size: 0.95rem; color: #64748b; line-height: 1.7; }
+        .faq-item.active .faq-answer { max-height: 300px; padding-top: 15px; }
+        .faq-question i { color: var(--secondary); transition: transform 0.3s; }
+        .faq-item.active .faq-question i { transform: rotate(180deg); }
+
+        /* --- Blog --- */
+        .blog-compact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .blog-card-compact { background: white; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); transition: all 0.3s ease; display: flex; flex-direction: column; border: 1px solid #f1f5f9; }
+        .blog-card-compact:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+        .blog-img-wrapper { height: 180px; overflow: hidden; }
+        .blog-img-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: all 0.4s ease; }
+        .blog-card-compact:hover img { transform: scale(1.06); }
+        .blog-content { padding: 22px; flex-grow: 1; display: flex; flex-direction: column; }
+        .blog-content h4 { margin: 0 0 10px; font-size: 1.1rem; color: var(--primary); font-weight: 600; line-height: 1.4; }
+        .blog-content p { font-size: 0.88rem; color: #64748b; margin-bottom: 20px; flex-grow: 1; }
+        .read-more { color: var(--secondary); font-size: 0.85rem; font-weight: 600; text-decoration: none; margin-top: auto; display: flex; align-items: center; gap: 5px; }
+        .read-more:hover { color: #0284c7; }
+
+        /* --- Contact & Map --- */
+        .contact-container { display: flex; flex-wrap: wrap; gap: 40px; }
+        .contact-form { flex: 1; min-width: 300px; background: var(--light); padding: 40px; border-radius: 16px; border: 1px solid #f1f5f9; }
+        .contact-map { flex: 1; min-width: 300px; border-radius: 16px; overflow: hidden; height: 480px; box-shadow: var(--shadow); }
+        
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 500; font-size: 0.9rem; color: var(--primary); }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 16px; border: 1px solid #cbd5e1; border-radius: 10px; font-family: inherit; font-size: 0.92rem; background: white; transition: border-color 0.3s; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--secondary); }
+        .form-group textarea { resize: vertical; height: 130px; }
+        .btn-submit { background: var(--accent); color: white; border: none; padding: 14px 30px; border-radius: 10px; cursor: pointer; font-weight: 600; width: 100%; transition: 0.3s; font-size: 0.95rem; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2); }
+        .btn-submit:hover { background: #059669; box-shadow: 0 6px 18px rgba(16, 185, 129, 0.3); }
+
+        /* --- Footer --- */
+        footer { 
+            background: #0f172a; 
+            color: #94a3b8; 
+            padding: 80px 8% 30px; 
+            font-size: 0.9rem;
+            position: relative;
+            border-top: 1px solid #1e293b;
+        }
+        .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1.2fr; gap: 50px; }
+        @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr; gap: 40px; } }
+        
+        .footer-brand h4 { font-size: 1.3rem; font-weight: 700; color: white; margin-top: 0; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        .footer-brand h4 i { color: var(--secondary); }
+        .footer-brand p { line-height: 1.6; margin-bottom: 25px; color: #94a3b8; }
+        
+        .footer-col h4 { font-size: 1.05rem; font-weight: 600; color: white; text-transform: uppercase; letter-spacing: 1px; margin-top: 0; margin-bottom: 25px; position: relative; padding-bottom: 10px; }
+        .footer-col h4::after { content: ''; position: absolute; bottom: 0; left: 0; width: 35px; height: 2px; background: var(--secondary); }
+        
+        .footer-links { list-style: none; padding: 0; margin: 0; }
+        .footer-links li { margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+        .footer-links a { color: #94a3b8; text-decoration: none; transition: all 0.3s ease; display: inline-block; }
+        .footer-links a:hover { color: white; transform: translateX(4px); }
+        
+        .footer-contact-info li { margin-bottom: 16px; display: flex; align-items: flex-start; gap: 12px; }
+        .footer-contact-info i { color: var(--secondary); margin-top: 4px; font-size: 1rem; }
+        .footer-contact-info span { color: #cbd5e1; }
+
+        .social-icons { display: flex; gap: 12px; margin-top: 5px; }
+        .social-icons a { 
+            display: flex; justify-content: center; align-items: center; 
+            width: 42px; height: 42px; border-radius: 12px; 
+            background: #1e293b; color: #cbd5e1; 
+            text-decoration: none; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); font-size: 1.2rem;
+            border: 1px solid rgba(255,255,255,0.02);
+        }
+        .social-icons a.fb:hover { background: #1877F2; color: white; transform: translateY(-4px); box-shadow: 0 8px 20px rgba(24, 119, 242, 0.3); }
+        .social-icons a.in:hover { background: #0A66C2; color: white; transform: translateY(-4px); box-shadow: 0 8px 20px rgba(10, 102, 194, 0.3); }
+        .social-icons a.ig:hover { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); color: white; transform: translateY(-4px); box-shadow: 0 8px 20px rgba(214, 36, 159, 0.3); }
+
+        .footer-bottom { 
+            text-align: center; margin-top: 60px; padding-top: 25px; 
+            border-top: 1px solid #1e293b; font-size: 0.82rem; color: #64748b; 
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;
+        }
+        .footer-bottom-links { display: flex; gap: 20px; }
+        .footer-bottom-links a { color: #64748b; text-decoration: none; transition: color 0.3s; }
+        .footer-bottom-links a:hover { color: #94a3b8; }
+
+        /* --- Responsive --- */
+        @media (max-width: 1024px) {
+            .nav-links { display: none; }
+            .hero-content h1 { font-size: 2.8rem; }
+        }
+        @media (max-width: 768px) {
+            .about-container { flex-direction: column; gap: 40px; }
+            .hero-content h1 { font-size: 2.2rem; }
+            .hero-content p { font-size: 1.05rem; }
+            .contact-container { flex-direction: column; }
+            .law-alert { flex-direction: column; text-align: center; padding: 35px 25px; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo"><i class="fas fa-heart-pulse"></i> MEDITRAV</div>
+        <ul class="nav-links">
+            <li><a href="#accueil"><i class="fa-solid fa-house"></i> Accueil</a></li>
+            <li class="dropdown">
+                <a href="#presentation"><i class="fa-solid fa-hospital-user"></i> Le Cabinet <i class="fas fa-chevron-down" style="font-size:0.7rem; margin-left:3px;"></i></a>
+                <div class="dropdown-content">
+                    <a href="#presentation">Qui sommes-nous ?</a>
+                    <a href="#engagement">Notre Engagement</a>
+                </div>
+            </li>
+            <li class="dropdown">
+                <a href="#services"><i class="fa-solid fa-briefcase-medical"></i> Nos Services <i class="fas fa-chevron-down" style="font-size:0.7rem; margin-left:3px;"></i></a>
+                <div class="dropdown-content">
+                    <a href="#medical">Prestations Médicales</a>
+                    <a href="#technique">Prestations Techniques</a>
+                    <a href="#documents">Documents Légaux</a>
+                </div>
+            </li>
+            <li><a href="#faq"><i class="fa-solid fa-circle-question"></i> FAQ</a></li>
+            <li><a href="#blog"><i class="fa-solid fa-blog"></i> Blog</a></li>
+            <li><a href="#contact" style="color: var(--accent); background: rgba(16, 185, 129, 0.08); border-radius: 50px;"><i class="fa-solid fa-envelope" style="color: var(--accent);"></i> Contact / Devis</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero" id="accueil">
+        <div class="hero-content reveal">
+           
+            <h1>Expertise en <span class="highlight">Médecine du Travail</span></h1>
+            <p>Accompagnement stratégique et rigoureux des entreprises en Algérie. Assurez la santé de vos collaborateurs en toute conformité à la Loi 88-07.</p>
+            <div class="hero-actions">
+                <a href="#medical" class="btn btn-main">Découvrir nos prestations</a>
+                <a href="#contact" class="btn btn-secondary">Demander un devis</a>
+            </div>
+        </div>
+        <div class="hero-wave">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+            </svg>
+        </div>
+    </header>
+
+    <section class="reveal" style="background: var(--white);">
+        <div class="section-header">
+            <h2>L'Excellence Opérationnelle</h2>
+            <div class="bar"></div>
+            <p>Pourquoi choisir notre cabinet pour votre santé au travail ?</p>
+        </div>
+        <div class="value-grid">
+            <div class="value-card">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Sécurité Juridique</h3>
+                <p>Évitez les litiges grâce à un suivi strict des échéances légales (Loi 88-07).</p>
+            </div>
+            <div class="value-card">
+                <i class="fas fa-user-clock"></i>
+                <h3>Gain de Productivité</h3>
+                <p>Réduisez l'absentéisme grâce à une prévention ciblée et efficace.</p>
+            </div>
+            <div class="value-card">
+                <i class="fas fa-laptop-medical"></i>
+                <h3>Gestion Simplifiée</h3>
+                <p>Dossiers informatisés et communication fluide avec vos RH.</p>
+            </div>
+            <div class="value-card">
+                <i class="fas fa-truck-medical"></i>
+                <h3>Mobilité Totale</h3>
+                <p>Nos unités mobiles se déplacent pour ne pas perturber votre production.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="presentation" class="reveal" style="background: var(--light);">
+        <div class="about-container">
+            <div class="about-text">
+                <div class="section-header" style="text-align: left;">
+                    <h2>Présentation du Cabinet</h2>
+                    <div class="bar" style="margin-left: 0;"></div>
+                </div>
+                <p>Notre cabinet est dédié exclusivement à la <strong>santé au travail</strong>. Nous aidons les employeurs à remplir leurs obligations légales tout en améliorant le bien-être des salariés.</p>
+                <p><strong>Pourquoi nous choisir ?</strong><br>
+                Grâce à une équipe médicale qualifiée et mobile, nous intervenons directement sur vos sites de production pour minimiser l'impact sur votre activité tout en garantissant un suivi de proximité.</p>
+            </div>
+            <div class="about-img">
+                <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?auto=format&fit=crop&w=800&q=80" alt="Equipe Médicale">
+            </div>
+        </div>
+    </section>
+
+    <section id="medical" class="reveal">
+        <div class="section-header">
+            <h2>Prestations Médicales</h2>
+            <p>Le suivi obligatoire et préventif de vos collaborateurs</p>
+            <div class="bar"></div>
+        </div>
+        <div class="grid-3">
+            <div class="card">
+                <i class="fas fa-stethoscope"></i>
+                <h3>Visites Obligatoires</h3>
+                <ul>
+                    <li><strong>Périodique (VP) :</strong> Annuelle ou semestrielle (postes à risques).</li>
+                    <li><strong>Embauche (VE) :</strong> Dès le recrutement ou fin d'essai.</li>
+                    <li><strong>Reprise (VR) :</strong> Après accident, maladie (>21j) ou maternité.</li>
+                    <li><strong>Spontanée :</strong> À la demande du salarié ou de l'employeur.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <i class="fas fa-vial"></i>
+                <h3>Contenu de la Visite</h3>
+                <ul>
+                    <li>Examen clinique complet & Biométrie.</li>
+                    <li>Acuité visuelle & Prélèvements (sang/urine).</li>
+                    <li>Vaccination réglementaire (DT, Hépatite B, etc.).</li>
+                    <li>Orientation vers spécialistes si nécessaire.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <i class="fas fa-lungs"></i>
+                <h3>Explorations Spécialisées</h3>
+                <ul>
+                    <li><strong>ECG :</strong> Pour les postes de sécurité (travail en hauteur, conduite).</li>
+                    <li><strong>Audiométrie :</strong> Pour l'exposition sonore > 85dB.</li>
+                    <li><strong>Spirométrie (EFR) :</strong> Pour les risques chimiques et poussières.</li>
+                    <li><strong>Visio-test :</strong> Pour le travail prolongé sur écran.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="technique" class="reveal" style="background: var(--light);">
+        <div class="section-header">
+            <h2>Prestations Techniques</h2>
+            <p>Évaluation des risques et ingénierie de prévention</p>
+            <div class="bar"></div>
+        </div>
+        <div class="grid-3">
+            <div class="card">
+                <i class="fas fa-chart-line"></i>
+                <h3>Hygiène & Sécurité</h3>
+                <ul>
+                    <li>Visite des lieux de travail & Étude de postes.</li>
+                    <li>Mesures d'ambiance (Bruit, Éclairage, Humidité).</li>
+                    <li>Participation aux réunions de la <strong>CPHS</strong>.</li>
+                    <li>Élaboration de la Fiche d'Entreprise.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <h3>Sensibilisation</h3>
+                <ul>
+                    <li>Ergonomie & Gestes et postures.</li>
+                    <li>Dépistage des maladies chroniques et tabac.</li>
+                    <li>Prévention Canicule sur chantiers.</li>
+                    <li>Port des EPI et sécurité au poste.</li>
+                </ul>
+            </div>
+            <div class="card" id="documents">
+                <i class="fas fa-file-signature"></i>
+                <h3>Registres Légaux</h3>
+                <p>Nous assurons la tenue des 7 registres légaux :</p>
+                <ul style="font-size: 0.8rem;">
+                    <li>Maladies professionnelles & Accidents.</li>
+                    <li>Vaccinations & Activité quotidienne.</li>
+                    <li>Postes exposés & Visite des lieux.</li>
+                    <li>Hygiène, Sécurité et Médecine du travail.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="reveal" style="background: var(--white);">
+        <div class="section-header">
+            <h2>Ils nous ont fait confiance</h2>
+            <div class="bar"></div>
+            <p>Nos partenaires et entreprises conventionnées</p>
+        </div>
+        <div class="slider">
+            <div class="slide-track">
+                <div class="slide"><img src="https://www.ooredoo.dz/documents/d/guest/logo" alt="Ooredoo"></div>
+                <div class="slide"><img src="https://sonatrach.com/wp-content/uploads/2024/05/logo-sonatrach-white-text.svg" alt="Sonatrach"></div>
+                <div class="slide"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXTHEPkHTLvrqRwiQlddNW4BFmwuvZuQ64DQ&s" alt="Partenaire 3"></div>
+                <div class="slide"><img src="https://airalgerie.dz/wp-content/uploads/2023/11/air-algerie-logo.svg" alt="Partenaire 4"></div>
+                <div class="slide"><img src="https://upload.wikimedia.org/wikipedia/fr/e/ef/Soummam.png?_=20230326142544" alt="Partenaire 5"></div>
+                <div class="slide"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Ifri_Logo.svg/960px-Ifri_Logo.svg.png" alt="Ifri"></div>
+                <div class="slide"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Soci%C3%A9t%C3%A9_G%C3%A9n%C3%A9rale.svg/langfr-250px-Soci%C3%A9t%C3%A9_G%C3%A9n%C3%A9rale.svg.png" alt="Partenaire 7"></div>
+                <div class="slide"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Djezzy_Logo_2015.svg/langfr-250px-Djezzy_Logo_2015.svg.png" alt="Djezzy"></div>
+                <div class="slide"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/HAMOUD_BOUALEM_LOGO.png/960px-HAMOUD_BOUALEM_LOGO.png" alt="Hamoud Boualem"></div>
+                <div class="slide"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Faderco_logo.svg/langfr-250px-Faderco_logo.svg.png" alt="faderco"></div>
+                <div class="slide"><img src="https://upload.wikimedia.org/wikipedia/fr/thumb/f/f2/La_Belle_logo.png/250px-La_Belle_logo.png" alt="Partenaire 4"></div>
+                <div class="slide"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Logo-bimo.png/250px-Logo-bimo.png" alt="Partenaire 5"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials reveal" style="background: var(--light);">
+        <div class="section-header">
+            <h2>Témoignages</h2>
+            <p>Ce que disent les entreprises et salariés accompagnés</p>
+            <div class="bar"></div>
+        </div>
+        <div class="grid-3">
+            <div class="testimonial-card">
+                <p class="testimonial-text">"La réactivité du cabinet pour les visites d'embauche est impressionnante. Cela fluidifie énormément nos recrutements."</p>
+                <div class="author">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="RH">
+                    <div class="author-info">
+                        <h4>M. Amine K.</h4>
+                        <span>DRH - Secteur BTP</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">"Les conseils ergonomiques donnés lors de la visite ont vraiment aidé nos employés de bureau à réduire leurs maux de dos."</p>
+                <div class="author">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Manager">
+                    <div class="author-info">
+                        <h4>Mme. Samia B.</h4>
+                        <span>Responsable HSE</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">"Équipe médicale à l'écoute et très professionnelle. Le suivi est sérieux et les rendez-vous respectés."</p>
+                <div class="author">
+                    <img src="https://randomuser.me/api/portraits/men/85.jpg" alt="Salarié">
+                    <div class="author-info">
+                        <h4>Yacine M.</h4>
+                        <span>Salarié - Industrie</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="reveal">
+        <div class="law-alert">
+            <i class="fa-solid fa-scale-balanced"></i>
+            <div>
+                <h3>Conformité Algérienne Garantie</h3>
+                <p>Toutes nos prestations respectent la <strong>Loi 88-07</strong> (Hygiène et Sécurité) et la <strong>Loi 83-13</strong>. Nous vous aidons à éviter les risques juridiques en fournissant le <strong>Rapport Annuel du Médecin du Travail</strong> en temps voulu.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" style="background: var(--light);" class="reveal">
+        <div class="section-header">
+            <h2>Foire Aux Questions</h2>
+            <div class="bar"></div>
+        </div>
+        <div style="max-width: 800px; margin: 0 auto;">
+            <div class="faq-item">
+                <div class="faq-question">Quelle est la périodicité de la visite pour un poste à risque ? <i class="fas fa-plus"></i></div>
+                <div class="faq-answer">Selon l'arrêté de 1997, les travailleurs occupant des postes à risques doivent bénéficier d'une visite médicale tous les 6 mois.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Quels sont les motifs de visite de reprise obligatoire ? <i class="fas fa-plus"></i></div>
+                <div class="faq-answer">La visite de reprise est obligatoire après un congé maternité, une maladie professionnelle, ou un arrêt de travail pour cause non professionnelle supérieur à 21 jours.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Qui prend en charge les frais de la médecine du travail ? <i class="fas fa-plus"></i></div>
+                <div class="faq-answer">Conformément à la législation algérienne, les frais liés à la médecine du travail (visites, examens complémentaires liés aux risques du poste) sont à la charge exclusive de l'employeur. Le temps passé aux visites est compté comme temps de travail.</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="blog" class="reveal">
+        <div class="section-header">
+            <h2>Blog & Conseils</h2>
+            <div class="bar"></div>
+        </div>
+        <div class="blog-compact-grid">
+            <div class="blog-card-compact">
+                <div class="blog-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=400&q=80" alt="Bureau">
+                </div>
+                <div class="blog-content">
+                    <h4>Travail sur écran : 5 conseils</h4>
+                    <p>Régler sa chaise et son écran pour éviter la fatigue visuelle et les TMS au bureau.</p>
+                    <a href="#" class="read-more">Lire l'article <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="blog-card-compact">
+                <div class="blog-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=400&q=80" alt="Chantier">
+                </div>
+                <div class="blog-content">
+                    <h4>La CPHS, quel rôle ?</h4>
+                    <p>Comprendre l'importance de la Commission Paritaire d'Hygiène et de Sécurité.</p>
+                    <a href="#" class="read-more">Lire l'article <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" style="background: var(--light);" class="reveal">
+        <div class="section-header">
+            <h2>Contactez-nous & Localisation</h2>
+            <p>Demandez un devis ou planifiez une visite</p>
+            <div class="bar"></div>
+        </div>
+        <div class="contact-container">
+            <div class="contact-form">
+                <form>
+                    <div class="form-group">
+                        <label>Nom Complet</label>
+                        <input type="text" placeholder="Votre nom" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Entreprise</label>
+                        <input type="text" placeholder="Nom de votre société" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="email@entreprise.dz" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea placeholder="Votre message..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Envoyer la demande</button>
+                </form>
+            </div>
+            
+            <div class="contact-map">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d102286.38384214488!2d3.041982!3d36.752887!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x128fb2ea5411ee2b%3A0x6310d3676d1e4dc!2sAlger%2C%20Alg%C3%A9rie!5e0!3m2!1sfr!2sfr!4v1645000000000!5m2!1sfr!2sfr" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h4><i class="fas fa-heart-pulse"></i> MEDITRAV</h4>
+                <p>Cabinet agréé expert en médecine du travail, prévention des risques professionnels et conformité légale pour les entreprises en Algérie.</p>
+                <div class="social-icons">
+                    <a href="#" class="fb" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="in" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="ig" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Navigation</h4>
+                <ul class="footer-links">
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#presentation">Le Cabinet</a></li>
+                    <li><a href="#services">Nos Services</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact & Accès</h4>
+                <ul class="footer-contact-info">
+                    <li><i class="fas fa-phone"></i> <span>+213 (0) 550 XX XX XX</span></li>
+                    <li><i class="fas fa-envelope"></i> <span>contact@votre-cabinet.dz</span></li>
+                    <li><i class="fas fa-map-marker-alt"></i> <span>Cité des affaires, Alger, Algérie</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>© 2026 Meditrav - Tous droits réservés.</div>
+            <div class="footer-bottom-links">
+                
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ Accordion
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.addEventListener('click', () => {
+                item.classList.toggle('active');
+            });
+        });
+
+        // Scroll Reveal Script
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealCallback = (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        };
+        const observer = new IntersectionObserver(revealCallback, {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        });
+        revealElements.forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
